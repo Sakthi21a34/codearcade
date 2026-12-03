@@ -1,85 +1,109 @@
-import { Briefcase, GraduationCap, Code } from 'lucide-react';
-import { motion } from 'framer-motion';
+import { Globe, Smartphone, Server, Workflow, Rocket, Layout } from 'lucide-react';
+import { motion, useReducedMotion } from 'framer-motion';
+
+const services = [
+    {
+        icon: Globe,
+        title: 'Web Applications',
+        description: 'Fast, responsive React web apps built to scale.',
+    },
+    {
+        icon: Smartphone,
+        title: 'Mobile Development',
+        description: 'Native Kotlin Android apps with reliable cloud sync.',
+    },
+    {
+        icon: Server,
+        title: 'Backend & Cloud',
+        description: 'Secure APIs, auth, and databases on Python and Firebase.',
+    },
+    {
+        icon: Workflow,
+        title: 'Business Automation',
+        description: 'Custom dashboards and tools that remove manual work.',
+    },
+    {
+        icon: Rocket,
+        title: 'Startup MVPs',
+        description: 'Focused v1 builds scoped to launch and validate fast.',
+    },
+    {
+        icon: Layout,
+        title: 'UI & Frontend Systems',
+        description: 'Clean component libraries built for clarity on every screen.',
+    },
+];
 
 const Features = () => {
-    const features = [
-        {
-            icon: <Briefcase className="text-[var(--secondary-color)]" size={24} />,
-            title: "Real-Time Business Apps",
-            desc: "Custom-built, scalable web solutions designed to automate and grow your small business or startup."
-        },
-        {
-            icon: <GraduationCap className="text-[var(--secondary-color)]" size={24} />,
-            title: "Academic Excellence",
-            desc: "Meticulously documented and structured projects perfect for demonstrations, learning, and academic results."
-        },
-        {
-            icon: <Code className="text-[var(--secondary-color)]" size={24} />,
-            title: "Custom Development",
-            desc: "Precision-engineered features using the latest tech stacks, tailored exactly to your unique requirements."
-        }
-    ];
+    const shouldReduceMotion = useReducedMotion();
+
+    const headerMotion = shouldReduceMotion
+        ? {}
+        : {
+              initial: { opacity: 0, y: 12 },
+              whileInView: { opacity: 1, y: 0 },
+              viewport: { once: true, amount: 0.3 },
+              transition: { duration: 0.35, ease: [0.16, 1, 0.3, 1] },
+          };
 
     return (
-        <section id="features" className="py-24 px-6 md:px-12 max-w-[1400px] mx-auto overflow-hidden">
-            <div className="section-header text-center mb-16 relative">
-                <motion.h2
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    className="text-4xl md:text-5xl font-extrabold mb-6 tracking-tight text-[var(--text-color)]"
-                >
-                    What We Do
-                </motion.h2>
-                <motion.p
-                    initial={{ opacity: 0 }}
-                    whileInView={{ opacity: 1 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: 0.2 }}
-                    className="text-[var(--text-muted)] text-lg max-w-[600px] mx-auto"
-                >
-                    Delivering high-performance web solutions for every scale, from student milestones to business success.
-                </motion.p>
-            </div>
+        <section
+            id="features"
+            className="border-b border-[var(--border-color)] bg-[var(--bg-color)] py-20 md:py-28"
+        >
+            <div className="max-w-[1200px] mx-auto px-6 md:px-10">
+                {/* Section Header */}
+                <motion.div {...headerMotion} className="max-w-[540px] mb-12 md:mb-14">
+                    <p className="text-xs font-semibold uppercase tracking-[0.08em] text-[var(--accent-color)] mb-3">
+                        Services
+                    </p>
+                    <h2 className="text-3xl sm:text-4xl font-semibold tracking-[-0.025em] text-[var(--text-color)] mb-3">
+                        What we build.
+                    </h2>
+                    <p className="text-base sm:text-lg text-[var(--text-muted)] leading-[1.55]">
+                        Clean architecture and dependable execution across web, mobile, and cloud.
+                    </p>
+                </motion.div>
 
-            <div className="features-grid grid grid-cols-1 md:grid-cols-3 gap-8">
-                {features.map((feature, idx) => (
-                    <motion.div
-                        key={idx}
-                        initial={{ opacity: 0, y: 30 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ delay: idx * 0.1, duration: 0.6 }}
-                        className="obsidian-card p-8 md:p-10 rounded-2xl relative overflow-hidden group flex flex-col justify-between"
-                    >
-                        {/* Razor 1px Top Highlight Accent */}
-                        <div className="absolute top-0 left-8 right-8 h-[1px] bg-gradient-to-r from-transparent via-white/20 to-transparent group-hover:via-cyan-400/60 transition-colors duration-300" />
+                {/* Services Grid */}
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                    {services.map((service, idx) => {
+                        const Icon = service.icon;
+                        const itemMotion = shouldReduceMotion
+                            ? {}
+                            : {
+                                  initial: { opacity: 0, y: 16 },
+                                  whileInView: { opacity: 1, y: 0 },
+                                  whileHover: { y: -4 },
+                                  viewport: { once: true, amount: 0.15 },
+                                  transition: {
+                                      duration: 0.35,
+                                      delay: idx * 0.05,
+                                      ease: [0.16, 1, 0.3, 1],
+                                  },
+                              };
 
-                        <div>
-                            <div className="flex items-center justify-between mb-8">
-                                <div className="obsidian-icon-box w-14 h-14 rounded-xl flex items-center justify-center text-[var(--secondary-color)] group-hover:border-cyan-400/40 group-hover:scale-105 transition-all duration-300">
-                                    {feature.icon}
+                        return (
+                            <motion.article
+                                key={service.title}
+                                {...itemMotion}
+                                className="group bg-[var(--surface-color)] border border-[var(--border-color)] hover:border-[var(--accent-color)]/40 rounded-xl p-7 transition-colors duration-200"
+                            >
+                                <div className="w-10 h-10 rounded-lg border border-[var(--border-color)] bg-[var(--bg-color)] group-hover:bg-[var(--accent-soft)] group-hover:border-[var(--accent-color)]/30 flex items-center justify-center text-[var(--accent-color)] mb-5 transition-colors duration-200">
+                                    <Icon size={19} strokeWidth={1.75} />
                                 </div>
-                                <span className="text-xs font-semibold text-[var(--text-muted)] tracking-wider">
-                                    0{idx + 1} //
-                                </span>
-                            </div>
 
-                            <h3 className="text-2xl font-bold mb-3 tracking-tight text-[var(--text-color)] group-hover:text-cyan-300 transition-colors duration-200">
-                                {feature.title}
-                            </h3>
-                            <p className="text-[var(--text-muted)] text-base leading-relaxed">
-                                {feature.desc}
-                            </p>
-                        </div>
+                                <h3 className="text-[17px] font-semibold tracking-[-0.01em] text-[var(--text-color)] mb-1.5">
+                                    {service.title}
+                                </h3>
 
-                        {/* Subtle bottom bevel line */}
-                        <div className="mt-8 pt-4 border-t border-white/[0.04] flex items-center justify-between text-xs font-medium text-[var(--text-muted)]">
-                            <span className="uppercase tracking-wider">Precision Architecture</span>
-                            <span className="w-1.5 h-1.5 rounded-full bg-cyan-400/60 group-hover:bg-cyan-400 group-hover:shadow-[0_0_8px_rgba(6,182,212,0.8)] transition-all"></span>
-                        </div>
-                    </motion.div>
-                ))}
+                                <p className="text-sm text-[var(--text-muted)] leading-[1.6]">
+                                    {service.description}
+                                </p>
+                            </motion.article>
+                        );
+                    })}
+                </div>
             </div>
         </section>
     );
